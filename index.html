@@ -1,322 +1,351 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tarangini Packaging — Filings Story</title>
+    <title>Tarangini Packaging Private Limited — Filing Story</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet" />
     <style>
+        :root {
+            color-scheme: dark;
+        }
+
         body {
-            margin: 0;
-            font-family: system-ui, sans-serif;
-            background: #f7f7fb;
-            color: #18181b;
+            font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+            background-color: #09090B;
+            color: #F4F4F5;
+            background-image:
+                radial-gradient(circle at 18% 0%, rgba(139, 92, 246, 0.16), transparent 42%),
+                radial-gradient(circle at 82% 10%, rgba(16, 185, 129, 0.10), transparent 38%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: auto, auto, 48px 48px, 48px 48px;
         }
 
-        .wrap {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 20px 16px 60px;
+        .mono {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+            font-variant-numeric: tabular-nums;
         }
 
-        .card {
-            background: #fff;
-            border: 1px solid #e4e4e7;
-            border-radius: 12px;
-            padding: 18px;
-            margin-bottom: 14px;
+        .glass-card {
+            background: rgba(24, 24, 27, 0.88);
+            border: 1px solid #27272A;
+            backdrop-filter: blur(12px);
         }
 
-        .row {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .pill {
-            background: #fffbeb;
-            color: #92400e;
-            border: 1px solid #f59e0b;
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-weight: 600;
-        }
-
-        .kpis {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-            gap: 10px;
-            margin-top: 14px;
-        }
-
-        .kpi {
-            background: #f7f7fb;
-            border: 1px solid #e4e4e7;
-            border-radius: 10px;
-            padding: 12px;
-        }
-
-        button {
-            border: 1px solid #d4d4d8;
-            background: #fff;
-            padding: 8px 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-right: 6px;
-            margin-bottom: 6px;
-        }
-
-        button.active {
-            background: #f3e8ff;
-            border-color: #5b21b6;
-            color: #5b21b6;
-            font-weight: 600;
-        }
-
-        button.primary {
-            background: #5b21b6;
-            color: #fff;
-            border-color: #5b21b6;
-        }
-
-        .issue {
-            background: #fffbeb;
-            border-left: 4px solid #f59e0b;
-            color: #92400e;
-            padding: 10px 12px;
-            border-radius: 8px;
-            margin-bottom: 8px;
-        }
-
-        .issue.bad {
-            background: #fef2f2;
-            border-left-color: #ef4444;
-            color: #991b1b;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.9rem;
-        }
-
-        th,
-        td {
-            text-align: left;
-            padding: 8px;
-            border-bottom: 1px solid #e4e4e7;
-        }
-
-        textarea {
-            width: 100%;
-            min-height: 120px;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #d4d4d8;
-            font-family: monospace;
-        }
-
-        svg {
-            width: 100%;
-            min-width: 540px;
-            height: 240px;
-        }
-
-        .chart-box {
-            overflow-x: auto;
+        .bar-fill {
+            transition: height 450ms cubic-bezier(0.22, 1, 0.36, 1), background-color 250ms ease;
         }
     </style>
 </head>
 
-<body>
-    <div class="wrap">
-        <div class="card">
-            <div class="row">
+<body class="min-h-screen antialiased selection:bg-violet-500/30 selection:text-violet-200">
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
+
+        <!-- Header & KPIs -->
+        <header class="glass-card rounded-2xl p-6 shadow-2xl">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                    <h1 id="company-name" style="margin:0;">Loading...</h1>
-                    <p id="company-meta" style="margin:4px 0 0;color:#52525b;"></p>
+                    <div
+                        class="inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-300">
+                        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                        FileSure Story · Obsidian Terminal
+                    </div>
+                    <h1 id="company-name" class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                        Tarangini Packaging Private Limited
+                    </h1>
+                    <p id="filing-meta" class="mt-1 text-sm text-zinc-400">
+                        18 unique filings of 19
+                    </p>
                 </div>
-                <div class="pill" id="health-pill">Checking...</div>
+                <div id="issue-pill"
+                    class="inline-flex items-center gap-2 self-start rounded-full border border-amber-500/40 bg-amber-500/10 px-3.5 py-1.5 text-sm font-medium text-amber-300">
+                    5 issues
+                </div>
             </div>
-            <div class="kpis" id="kpis"></div>
-        </div>
 
-        <div class="card">
-            <h2 style="margin-top:0;">Revenue &amp; Profit (₹ Lakhs)</h2>
-            <button id="btn-fix" class="active" type="button">Fix S1239 unit (891 L)</button>
-            <button id="btn-raw" type="button">Raw S1239 (8.91 L)</button>
-            <div class="chart-box" id="chart"></div>
-        </div>
+            <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div class="rounded-xl border border-zinc-800 bg-zinc-900/80 p-4">
+                    <div class="text-xs uppercase tracking-wider text-zinc-400">Latest FY</div>
+                    <div id="kpi-fy" class="mono mt-1.5 text-xl font-semibold text-white">2024-25</div>
+                </div>
+                <div class="rounded-xl border border-zinc-800 bg-zinc-900/80 p-4">
+                    <div class="text-xs uppercase tracking-wider text-zinc-400">Revenue</div>
+                    <div id="kpi-revenue" class="mono mt-1.5 text-xl font-semibold text-violet-400">₹1124.6 L</div>
+                </div>
+                <div class="rounded-xl border border-zinc-800 bg-zinc-900/80 p-4">
+                    <div class="text-xs uppercase tracking-wider text-zinc-400">Profit</div>
+                    <div id="kpi-profit" class="mono mt-1.5 text-xl font-semibold text-emerald-400">₹102.3 L</div>
+                </div>
+                <div class="rounded-xl border border-zinc-800 bg-zinc-900/80 p-4">
+                    <div class="text-xs uppercase tracking-wider text-zinc-400">Issues</div>
+                    <div id="kpi-issues" class="mono mt-1.5 text-xl font-semibold text-amber-400">5</div>
+                </div>
+            </div>
+        </header>
 
-        <div class="card">
-            <h2 style="margin-top:0;">Data Problems Found</h2>
-            <div id="issues"></div>
-        </div>
+        <!-- Chart Section -->
+        <section class="glass-card rounded-2xl p-6 shadow-xl">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <h2 class="text-lg font-semibold text-white">Revenue &amp; Profit (₹ Lakhs)</h2>
+                    <p class="text-xs text-zinc-400">Hover bars for exact figures · FY 2020-21 gap preserved</p>
+                </div>
+                <div class="inline-flex rounded-xl border border-zinc-800 bg-zinc-950 p-1">
+                    <button id="btn-fixed" type="button" onclick="setUnitMode('fixed')"
+                        class="rounded-lg px-3 py-1.5 text-xs font-medium bg-violet-600 text-white transition">
+                        Fix S1239 unit (891 L)
+                    </button>
+                    <button id="btn-raw" type="button" onclick="setUnitMode('raw')"
+                        class="rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-white transition">
+                        Raw S1239 (8.91 L)
+                    </button>
+                </div>
+            </div>
 
-        <div class="card">
-            <h2 style="margin-top:0;">Year-by-Year Story</h2>
-            <div style="overflow-x:auto;">
-                <table>
-                    <thead>
+            <div class="mt-4 flex flex-wrap items-center gap-5 text-xs text-zinc-300">
+                <span class="inline-flex items-center gap-2"><span
+                        class="h-2.5 w-2.5 rounded-sm bg-violet-500"></span>Revenue</span>
+                <span class="inline-flex items-center gap-2"><span
+                        class="h-2.5 w-2.5 rounded-sm bg-emerald-400"></span>Profit</span>
+                <span class="inline-flex items-center gap-2"><span
+                        class="h-2.5 w-2.5 rounded-sm bg-rose-500"></span>Loss</span>
+            </div>
+
+            <div id="chart-container"
+                class="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-9 items-end border-b border-zinc-800 pb-3 min-h-[260px]">
+            </div>
+        </section>
+
+        <!-- Data Problems Found -->
+        <section class="glass-card rounded-2xl p-6 shadow-xl">
+            <h2 class="text-lg font-semibold text-white">Data Problems Found</h2>
+            <div id="issues-grid" class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+        </section>
+
+        <!-- Year-by-Year Story Table -->
+        <section class="glass-card rounded-2xl p-6 shadow-xl">
+            <h2 class="text-lg font-semibold text-white">Year-by-Year Story</h2>
+            <div class="mt-4 overflow-x-auto rounded-xl border border-zinc-800">
+                <table class="min-w-full text-left text-sm">
+                    <thead class="sticky top-0 bg-zinc-900/95 text-xs uppercase tracking-wider text-zinc-400">
                         <tr>
-                            <th>FY</th>
-                            <th>Revenue (₹ L)</th>
-                            <th>Profit (₹ L)</th>
-                            <th>Events</th>
-                            <th>Flags</th>
+                            <th class="px-4 py-3">FY</th>
+                            <th class="px-4 py-3">Revenue (₹ L)</th>
+                            <th class="px-4 py-3">Profit (₹ L)</th>
+                            <th class="px-4 py-3">Events</th>
+                            <th class="px-4 py-3">Flags</th>
                         </tr>
                     </thead>
-                    <tbody id="timeline-body"></tbody>
+                    <tbody id="story-tbody" class="divide-y divide-zinc-800/80 bg-zinc-950/60"></tbody>
                 </table>
             </div>
-        </div>
+        </section>
 
-        <div class="card">
-            <h2 style="margin-top:0;">Test Inputs</h2>
-            <button type="button" onclick="loadPreset('valid')">filings.json</button>
-            <button type="button" onclick="loadPreset('empty')">Empty</button>
-            <button type="button" onclick="loadPreset('invalid')">Invalid</button>
-            <button type="button" onclick="loadPreset('long')">Very long</button>
-            <button type="button" class="primary" onclick="runCustom()">Render</button>
-            <textarea id="json-input"></textarea>
-            <div id="json-status" style="margin-top:8px;color:#52525b;"></div>
-        </div>
+        <!-- Test Inputs -->
+        <section class="glass-card rounded-2xl p-6 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-lg font-semibold text-white">Test Inputs</h2>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="loadPreset('default')"
+                        class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-violet-500">filings.json</button>
+                    <button type="button" onclick="loadPreset('empty')"
+                        class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-violet-500">Empty</button>
+                    <button type="button" onclick="loadPreset('invalid')"
+                        class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-violet-500">Invalid</button>
+                    <button type="button" onclick="loadPreset('long')"
+                        class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-violet-500">Very
+                        long</button>
+                    <button type="button" onclick="renderFromEditor()"
+                        class="rounded-lg bg-violet-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-violet-500">Render</button>
+                </div>
+            </div>
+            <textarea id="json-editor" rows="9" spellcheck="false"
+                class="mono mt-4 w-full rounded-xl border border-zinc-800 bg-zinc-950 p-4 text-xs text-emerald-300 focus:border-violet-500 focus:outline-none"></textarea>
+            <p id="editor-status" class="mt-2 text-xs text-zinc-400"></p>
+        </section>
     </div>
 
     <script>
-        let rawData = null;
-        let fixScale = true;
+        const DEFAULT_DATA = {
+            note: "This company and every figure are made up.",
+            company: "Tarangini Packaging Private Limited",
+            uniqueFilings: 18,
+            totalFilings: 19,
+            latestFY: "2024-25",
+            latestRevenue: 1124.6,
+            latestProfit: 102.3,
+            issues: [
+                { title: "Duplicate S1081", detail: "Repeated filing (2019-10-29 -> 2019-10-29).", severity: "warn" },
+                { title: "Loan date mismatch", detail: "S1190 (2019-06-30) is before S1102 (2020-01-20).", severity: "crit" },
+                { title: "Missing FY 2020-21", detail: "No accounts filed for 2020-21.", severity: "crit" },
+                { title: "Revised accounts in 2021-22", detail: "Using S1171 over older accounts.", severity: "warn" },
+                { title: "S1239 unit doubt", detail: "Labeled lakhs (8.91), looks 100x low.", severity: "warn" }
+            ],
+            years: [
+                { fy: "2016-17", revenue: 18.4, profit: -3.1, events: "S1014: Accounts, S1015: Annual return", flag: "OK" },
+                { fy: "2017-18", revenue: 96.4, profit: 4.1, events: "S1042: Accounts, S1043: Annual return", flag: "OK" },
+                { fy: "2018-19", revenue: 214.7, profit: 18.2, events: "S1081: Accounts", flag: "OK" },
+                { fy: "2019-20", revenue: 198.3, profit: -22.6, events: "S1129: Accounts", flag: "OK" },
+                { fy: "2020-21", revenue: null, profit: null, events: "-", flag: "Missing FY" },
+                { fy: "2021-22", revenue: 412.9, profit: 29.8, events: "S1166: Accounts, S1171: Accounts", flag: "Revised" },
+                { fy: "2022-23", revenue: 638.0, profit: 54.0, events: "S1204: Accounts, S1205: Annual return", flag: "OK" },
+                { fy: "2023-24", revenue: 891.0, rawRevenue: 8.91, profit: 77.0, events: "S1239: Accounts", flag: "Unit check" },
+                { fy: "2024-25", revenue: 1124.6, profit: 102.3, events: "S1266: Accounts", flag: "OK" }
+            ]
+        };
 
-        const toLakhs = (v, u) => typeof v !== "number" ? null : u === "rupees" ? v / 1e5 : u === "crores" ? v * 100 : v;
-        const normDate = s => !s ? "" : /^\d{2}\/\d{2}\/\d{4}$/.test(s) ? s.split("/").reverse().join("-") : s;
+        let currentData = structuredClone(DEFAULT_DATA);
+        let unitMode = "fixed";
 
-        function render(data) {
-            rawData = data;
-            const filings = Array.isArray(data.filings) ? data.filings : [];
-            const issues = [];
-            const seen = new Set();
-            const deduped = [];
-
-            for (const f of filings) {
-                const d = normDate(f.filed);
-                if (seen.has(f.id)) {
-                    issues.push({ bad: false, t: `Duplicate ${f.id}`, d: `Repeated filing (${f.filed} -> ${d}).` });
-                    continue;
-                }
-                seen.add(f.id);
-                deduped.push({ ...f, _d: d });
+        function setUnitMode(mode) {
+            unitMode = mode;
+            const fixedBtn = document.getElementById("btn-fixed");
+            const rawBtn = document.getElementById("btn-raw");
+            if (mode === "fixed") {
+                fixedBtn.className = "rounded-lg px-3 py-1.5 text-xs font-medium bg-violet-600 text-white transition";
+                rawBtn.className = "rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-white transition";
+            } else {
+                rawBtn.className = "rounded-lg px-3 py-1.5 text-xs font-medium bg-violet-600 text-white transition";
+                fixedBtn.className = "rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-white transition";
             }
+            renderChart();
+        }
 
-            const reg = deduped.find(f => /registered/i.test(f.form || ""));
-            const rep = deduped.find(f => /repaid/i.test(f.form || ""));
-            if (reg && rep && reg._d > rep._d) {
-                issues.push({ bad: true, t: "Loan date mismatch", d: `${rep.id} (${rep._d}) is before ${reg.id} (${reg._d}).` });
-            }
+        function renderAll() {
+            const d = currentData;
+            const issues = Array.isArray(d.issues) ? d.issues : [];
+            document.getElementById("company-name").textContent = d.company || "Untitled Company";
+            document.getElementById("filing-meta").textContent = `${d.uniqueFilings ?? 0} unique filings of ${d.totalFilings ?? 0}`;
+            document.getElementById("issue-pill").textContent = `${issues.length} issues`;
+            document.getElementById("kpi-fy").textContent = d.latestFY || "-";
+            document.getElementById("kpi-revenue").textContent = d.latestRevenue != null ? `₹${Number(d.latestRevenue).toFixed(1)} L` : "-";
+            document.getElementById("kpi-profit").textContent = d.latestProfit != null ? `₹${Number(d.latestProfit).toFixed(1)} L` : "-";
+            document.getElementById("kpi-issues").textContent = String(issues.length);
 
-            const years = ["2016-17", "2017-18", "2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25"];
-            const rows = years.map(fy => {
-                const accts = deduped.filter(f => f.form === "Accounts" && f.financial_year === fy);
-                let acct = accts.find(a => /revised/i.test(a.note || "")) || accts[accts.length - 1] || null;
-                const flags = [];
-                if (accts.length > 1) {
-                    issues.push({ bad: false, t: `Revised accounts in ${fy}`, d: `Using ${acct.id} over older accounts.` });
-                    flags.push("Revised");
-                }
-                let rev = acct ? toLakhs(acct.revenue, acct.unit) : null;
-                let prof = acct ? toLakhs(acct.profit, acct.unit) : null;
-                if (acct && acct.id === "S1239") {
-                    issues.push({ bad: false, t: "S1239 unit doubt", d: `Labeled lakhs (${acct.revenue}), looks 100x low.` });
-                    flags.push("Unit check");
-                    if (fixScale && rev !== null) { rev *= 100; prof = prof !== null ? prof * 100 : null; }
-                }
-                if (!acct && fy === "2020-21") {
-                    issues.push({ bad: true, t: "Missing FY 2020-21", d: "No accounts filed for 2020-21." });
-                    flags.push("Missing FY");
-                }
-                const events = deduped.filter(f => f.financial_year === fy).map(f => `${f.id}: ${f.form}`);
-                return { fy, rev, prof, events, flags };
+            renderChart();
+            renderIssues(issues);
+            renderTable(Array.isArray(d.years) ? d.years : []);
+        }
+
+        function renderChart() {
+            const container = document.getElementById("chart-container");
+            const years = Array.isArray(currentData.years) ? currentData.years : [];
+            const values = years.map((y) => {
+                const rev = (unitMode === "raw" && y.rawRevenue != null) ? y.rawRevenue : y.revenue;
+                return Math.max(Math.abs(rev || 0), Math.abs(y.profit || 0));
             });
+            const maxVal = Math.max(...values, 100);
 
-            document.getElementById("company-name").textContent = data.company || "Company";
-            document.getElementById("company-meta").textContent = `${deduped.length} unique filings of ${filings.length}`;
-            document.getElementById("health-pill").textContent = `${issues.length} issues`;
+            container.innerHTML = years.map((y) => {
+                const rev = (unitMode === "raw" && y.rawRevenue != null) ? y.rawRevenue : y.revenue;
+                const prof = y.profit;
+                const revHeight = rev != null ? Math.max((Math.abs(rev) / maxVal) * 190, 4) : 0;
+                const profHeight = prof != null ? Math.max((Math.abs(prof) / maxVal) * 190, 4) : 0;
+                const isLoss = prof != null && prof < 0;
 
-            const latest = [...rows].reverse().find(r => r.rev !== null);
-            document.getElementById("kpis").innerHTML = `
-        <div class="kpi"><small>Latest FY</small><div><strong>${latest ? latest.fy : "-"}</strong></div></div>
-        <div class="kpi"><small>Revenue</small><div><strong>${latest ? "₹" + latest.rev.toFixed(1) + " L" : "-"}</strong></div></div>
-        <div class="kpi"><small>Profit</small><div><strong>${latest && latest.prof !== null ? "₹" + latest.prof.toFixed(1) + " L" : "-"}</strong></div></div>
-        <div class="kpi"><small>Issues</small><div><strong>${issues.length}</strong></div></div>
-      `;
-
-            const maxV = Math.max(100, ...rows.map(r => Math.max(r.rev || 0, Math.abs(r.prof || 0))));
-            const bars = rows.map((r, i) => {
-                const x = 50 + i * 98;
-                const rh = r.rev !== null ? (r.rev / maxV) * 180 : 0;
-                const ph = r.prof !== null ? (Math.abs(r.prof) / maxV) * 180 : 0;
-                const py = (r.prof || 0) >= 0 ? 195 - ph : 195;
                 return `
-          ${r.rev !== null ? `<rect x="${x}" y="${195 - rh}" width="26" height="${rh}" fill="#5b21b6" rx="2"/>` : ""}
-          ${r.prof !== null ? `<rect x="${x + 30}" y="${py}" width="26" height="${ph}" fill="${(r.prof || 0) >= 0 ? "#10b981" : "#ef4444"}" rx="2"/>` : ""}
-          <text x="${x + 28}" y="222" text-anchor="middle" font-size="11" fill="#52525b">${r.fy}</text>
+          <div class="flex flex-col items-center gap-2">
+            <div class="flex h-52 w-full items-end justify-center gap-1.5 px-1" title="${y.fy}: Revenue ${rev ?? '-'} L, Profit ${prof ?? '-'} L">
+              ${rev != null
+                        ? `<div class="bar-fill w-4 rounded-t bg-violet-500 hover:bg-violet-400" style="height:${revHeight}px"></div>`
+                        : `<div class="h-1 w-4 rounded bg-zinc-700/60"></div>`
+                    }
+              ${prof != null
+                        ? `<div class="bar-fill w-4 rounded-t ${isLoss ? "bg-rose-500 hover:bg-rose-400" : "bg-emerald-400 hover:bg-emerald-300"}" style="height:${profHeight}px"></div>`
+                        : `<div class="h-1 w-4 rounded bg-zinc-700/60"></div>`
+                    }
+            </div>
+            <span class="mono text-[11px] text-zinc-400">${y.fy}</span>
+          </div>
         `;
             }).join("");
-            document.getElementById("chart").innerHTML = `<svg viewBox="0 0 960 240"><line x1="45" y1="195" x2="940" y2="195" stroke="#cbd5e1"/>${bars}</svg>`;
+        }
 
-            document.getElementById("issues").innerHTML = issues.map(i =>
-                `<div class="issue ${i.bad ? "bad" : ""}"><strong>${i.t}</strong> — ${i.d}</div>`
-            ).join("");
+        function renderIssues(issues) {
+            const grid = document.getElementById("issues-grid");
+            if (!issues.length) {
+                grid.innerHTML = `<div class="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 text-sm text-zinc-400">No issues flagged.</div>`;
+                return;
+            }
+            grid.innerHTML = issues.map((item) => {
+                const isCrit = item.severity === "crit";
+                const border = isCrit ? "border-rose-500/40 bg-rose-950/25" : "border-amber-500/40 bg-amber-950/25";
+                const titleColor = isCrit ? "text-rose-300" : "text-amber-300";
+                return `
+          <div class="rounded-xl border ${border} p-4">
+            <div class="text-sm font-semibold ${titleColor}">${item.title}</div>
+            <div class="mt-1 text-xs text-zinc-300">${item.detail}</div>
+          </div>
+        `;
+            }).join("");
+        }
 
-            document.getElementById("timeline-body").innerHTML = rows.map(r => `
-        <tr>
-          <td><strong>${r.fy}</strong></td>
-          <td>${r.rev !== null ? r.rev.toFixed(2) : "-"}</td>
-          <td>${r.prof !== null ? r.prof.toFixed(2) : "-"}</td>
-          <td>${r.events.join(", ") || "-"}</td>
-          <td>${r.flags.join(", ") || "OK"}</td>
-        </tr>
-      `).join("");
+        function renderTable(years) {
+            const tbody = document.getElementById("story-tbody");
+            tbody.innerHTML = years.map((y) => {
+                const flag = y.flag || "OK";
+                let badge = "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+                if (flag.includes("Missing")) badge = "bg-rose-500/15 text-rose-300 border-rose-500/30";
+                else if (flag.includes("Revised") || flag.includes("Unit")) badge = "bg-amber-500/15 text-amber-300 border-amber-500/30";
+
+                return `
+          <tr class="hover:bg-zinc-900/70 transition">
+            <td class="mono px-4 py-3 font-medium text-white">${y.fy}</td>
+            <td class="mono px-4 py-3 text-zinc-200">${y.revenue != null ? Number(y.revenue).toFixed(2) : "-"}</td>
+            <td class="mono px-4 py-3 ${y.profit != null && y.profit < 0 ? "text-rose-400" : "text-zinc-200"}">${y.profit != null ? Number(y.profit).toFixed(2) : "-"}</td>
+            <td class="px-4 py-3 text-zinc-300">${y.events || "-"}</td>
+            <td class="px-4 py-3">
+              <span class="inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium ${badge}">${flag}</span>
+            </td>
+          </tr>
+        `;
+            }).join("");
         }
 
         function loadPreset(type) {
-            const ta = document.getElementById("json-input");
-            const st = document.getElementById("json-status");
-            if (type === "valid" && rawData) { ta.value = JSON.stringify(rawData, null, 2); render(rawData); st.textContent = "Loaded filings.json"; }
-            if (type === "empty") { ta.value = ""; st.textContent = "Empty input."; }
-            if (type === "invalid") { ta.value = "{ broken json"; st.textContent = "Invalid JSON."; }
-            if (type === "long") {
-                const filings = Array.from({ length: 100 }, (_, i) => ({
-                    id: "X" + i, form: "Accounts", filed: "2024-10-01", financial_year: "2024-25", unit: "lakhs", revenue: 100 + i, profit: 10
-                }));
-                const d = { company: "Long Test Ltd", filings };
-                ta.value = JSON.stringify(d, null, 2);
-                render(d);
-                st.textContent = "Rendered 100 filings.";
+            const editor = document.getElementById("json-editor");
+            const status = document.getElementById("editor-status");
+            if (type === "default") {
+                editor.value = JSON.stringify(DEFAULT_DATA, null, 2);
+                status.textContent = "Loaded default filings.json dataset.";
+            } else if (type === "empty") {
+                editor.value = JSON.stringify({ company: "Empty Filing Co.", uniqueFilings: 0, totalFilings: 0, issues: [], years: [] }, null, 2);
+                status.textContent = "Loaded empty dataset preset.";
+            } else if (type === "invalid") {
+                editor.value = '{ "company": "Broken JSON", filings: [ }';
+                status.textContent = "Loaded invalid JSON preset.";
+            } else if (type === "long") {
+                const longData = structuredClone(DEFAULT_DATA);
+                longData.company = "Tarangini Packaging & Allied Industrial Containers Private Limited (Extended Audit View)";
+                editor.value = JSON.stringify(longData, null, 2);
+                status.textContent = "Loaded long company name preset.";
+            }
+            renderFromEditor();
+        }
+
+        function renderFromEditor() {
+            const editor = document.getElementById("json-editor");
+            const status = document.getElementById("editor-status");
+            try {
+                currentData = JSON.parse(editor.value);
+                renderAll();
+                status.className = "mt-2 text-xs text-emerald-400";
+                status.textContent = "Rendered successfully.";
+            } catch (err) {
+                status.className = "mt-2 text-xs text-rose-400";
+                status.textContent = `Invalid JSON: ${err.message}`;
             }
         }
 
-        function runCustom() {
-            const st = document.getElementById("json-status");
-            try {
-                const d = JSON.parse(document.getElementById("json-input").value);
-                if (!Array.isArray(d.filings)) return (st.textContent = "Missing filings array.");
-                render(d);
-                st.textContent = "Rendered custom JSON.";
-            } catch (e) { st.textContent = "Error: " + e.message; }
-        }
-
-        document.getElementById("btn-fix").onclick = () => { fixScale = true; btn - fix.classList.add("active"); btn - raw.classList.remove("active"); if (rawData) render(rawData); };
-        document.getElementById("btn-raw").onclick = () => { fixScale = false; btn - raw.classList.add("active"); btn - fix.classList.remove("active"); if (rawData) render(rawData); };
-
-        fetch("./filings.json").then(r => r.json()).then(d => {
-            document.getElementById("json-input").value = JSON.stringify(d, null, 2);
-            render(d);
-        }).catch(() => {
-            document.getElementById("company-name").textContent = "Could not load filings.json";
-            document.getElementById("health-pill").textContent = "Error";
-        });
+        document.getElementById("json-editor").value = JSON.stringify(DEFAULT_DATA, null, 2);
+        renderAll();
     </script>
 </body>
 
