@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tarangini Packaging — Filings Story</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            background: #f7f7fb;
+            color: #18181b;
+        }
+
+        .wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e4e4e7;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .pill {
+            background: #fffbeb;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .kpi {
+            background: #f7f7fb;
+            border: 1px solid #e4e4e7;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        button {
+            border: 1px solid #d4d4d8;
+            background: #fff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+
+        button.active {
+            background: #f3e8ff;
+            border-color: #5b21b6;
+            color: #5b21b6;
+            font-weight: 600;
+        }
+
+        button.primary {
+            background: #5b21b6;
+            color: #fff;
+            border-color: #5b21b6;
+        }
+
+        .issue {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            color: #92400e;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .issue.bad {
+            background: #fef2f2;
+            border-left-color: #ef4444;
+            color: #991b1b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #e4e4e7;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #d4d4d8;
+            font-family: monospace;
+        }
+
+        svg {
+            width: 100%;
+            min-width: 540px;
+            height: 240px;
+        }
+
+        .chart-box {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="card">
+            <div class="row">
+                <div>
+                    <h1 id="company-name" style="margin:0;">Loading...</h1>
+                    <p id="company-meta" style="margin:4px 0 0;color:#52525b;"></p>
+                </div>
+                <div class="pill" id="health-pill">Checking...</div>
+            </div>
+            <div class="kpis" id="kpis"></div>
+        </div>
+
+        <div class="card">
+            <h2 style="margin-top:0;">Revenue &amp; Profit (₹ Lakhs)</h2>
+            <button id="btn-fix" class="active" type="button">Fix S1239 unit (891 L)</button>
+            <button id="btn-raw" type="button">Raw S1239 (8.91 L)</button>
+            <div class="chart-box" id="chart"></div>
+        </div>
+
+        <div class="card">
+            <h2 style="margin-top:0;">Data Problems Found</h2>
+            <div id="issues"></div>
+        </div>
+
+        <div class="card">
+            <h2 style="margin-top:0;">Year-by-Year Story</h2>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>FY</th>
+                            <th>Revenue (₹ L)</th>
+                            <th>Profit (₹ L)</th>
+                            <th>Events</th>
+                            <th>Flags</th>
+                        </tr>
+                    </thead>
+                    <tbody id="timeline-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 style="margin-top:0;">Test Inputs</h2>
+            <button type="button" onclick="loadPreset('valid')">filings.json</button>
+            <button type="button" onclick="loadPreset('empty')">Empty</button>
+            <button type="button" onclick="loadPreset('invalid')">Invalid</button>
+            <button type="button" onclick="loadPreset('long')">Very long</button>
+            <button type="button" class="primary" onclick="runCustom()">Render</button>
+            <textarea id="json-input"></textarea>
+            <div id="json-status" style="margin-top:8px;color:#52525b;"></div>
+        </div>
+    </div>
+
+    <script>
+        let rawData = null;
+        let fixScale = true;
+
+        const toLakhs = (v, u) => typeof v !== "number" ? null : u === "rupees" ? v / 1e5 : u === "crores" ? v * 100 : v;
+        const normDate = s => !s ? "" : /^\d{2}\/\d{2}\/\d{4}$/.test(s) ? s.split("/").reverse().join("-") : s;
+
+        function render(data) {
+            rawData = data;
+            const filings = Array.isArray(data.filings) ? data.filings : [];
+            const issues = [];
+            const seen = new Set();
+            const deduped = [];
+
+            for (const f of filings) {
+                const d = normDate(f.filed);
+                if (seen.has(f.id)) {
+                    issues.push({ bad: false, t: `Duplicate ${f.id}`, d: `Repeated filing (${f.filed} -> ${d}).` });
+                    continue;
+                }
+                seen.add(f.id);
+                deduped.push({ ...f, _d: d });
+            }
+
+            const reg = deduped.find(f => /registered/i.test(f.form || ""));
+            const rep = deduped.find(f => /repaid/i.test(f.form || ""));
+            if (reg && rep && reg._d > rep._d) {
+                issues.push({ bad: true, t: "Loan date mismatch", d: `${rep.id} (${rep._d}) is before ${reg.id} (${reg._d}).` });
+            }
+
+            const years = ["2016-17", "2017-18", "2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25"];
+            const rows = years.map(fy => {
+                const accts = deduped.filter(f => f.form === "Accounts" && f.financial_year === fy);
+                let acct = accts.find(a => /revised/i.test(a.note || "")) || accts[accts.length - 1] || null;
+                const flags = [];
+                if (accts.length > 1) {
+                    issues.push({ bad: false, t: `Revised accounts in ${fy}`, d: `Using ${acct.id} over older accounts.` });
+                    flags.push("Revised");
+                }
+                let rev = acct ? toLakhs(acct.revenue, acct.unit) : null;
+                let prof = acct ? toLakhs(acct.profit, acct.unit) : null;
+                if (acct && acct.id === "S1239") {
+                    issues.push({ bad: false, t: "S1239 unit doubt", d: `Labeled lakhs (${acct.revenue}), looks 100x low.` });
+                    flags.push("Unit check");
+                    if (fixScale && rev !== null) { rev *= 100; prof = prof !== null ? prof * 100 : null; }
+                }
+                if (!acct && fy === "2020-21") {
+                    issues.push({ bad: true, t: "Missing FY 2020-21", d: "No accounts filed for 2020-21." });
+                    flags.push("Missing FY");
+                }
+                const events = deduped.filter(f => f.financial_year === fy).map(f => `${f.id}: ${f.form}`);
+                return { fy, rev, prof, events, flags };
+            });
+
+            document.getElementById("company-name").textContent = data.company || "Company";
+            document.getElementById("company-meta").textContent = `${deduped.length} unique filings of ${filings.length}`;
+            document.getElementById("health-pill").textContent = `${issues.length} issues`;
+
+            const latest = [...rows].reverse().find(r => r.rev !== null);
+            document.getElementById("kpis").innerHTML = `
+        <div class="kpi"><small>Latest FY</small><div><strong>${latest ? latest.fy : "-"}</strong></div></div>
+        <div class="kpi"><small>Revenue</small><div><strong>${latest ? "₹" + latest.rev.toFixed(1) + " L" : "-"}</strong></div></div>
+        <div class="kpi"><small>Profit</small><div><strong>${latest && latest.prof !== null ? "₹" + latest.prof.toFixed(1) + " L" : "-"}</strong></div></div>
+        <div class="kpi"><small>Issues</small><div><strong>${issues.length}</strong></div></div>
+      `;
+
+            const maxV = Math.max(100, ...rows.map(r => Math.max(r.rev || 0, Math.abs(r.prof || 0))));
+            const bars = rows.map((r, i) => {
+                const x = 50 + i * 98;
+                const rh = r.rev !== null ? (r.rev / maxV) * 180 : 0;
+                const ph = r.prof !== null ? (Math.abs(r.prof) / maxV) * 180 : 0;
+                const py = (r.prof || 0) >= 0 ? 195 - ph : 195;
+                return `
+          ${r.rev !== null ? `<rect x="${x}" y="${195 - rh}" width="26" height="${rh}" fill="#5b21b6" rx="2"/>` : ""}
+          ${r.prof !== null ? `<rect x="${x + 30}" y="${py}" width="26" height="${ph}" fill="${(r.prof || 0) >= 0 ? "#10b981" : "#ef4444"}" rx="2"/>` : ""}
+          <text x="${x + 28}" y="222" text-anchor="middle" font-size="11" fill="#52525b">${r.fy}</text>
+        `;
+            }).join("");
+            document.getElementById("chart").innerHTML = `<svg viewBox="0 0 960 240"><line x1="45" y1="195" x2="940" y2="195" stroke="#cbd5e1"/>${bars}</svg>`;
+
+            document.getElementById("issues").innerHTML = issues.map(i =>
+                `<div class="issue ${i.bad ? "bad" : ""}"><strong>${i.t}</strong> — ${i.d}</div>`
+            ).join("");
+
+            document.getElementById("timeline-body").innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.fy}</strong></td>
+          <td>${r.rev !== null ? r.rev.toFixed(2) : "-"}</td>
+          <td>${r.prof !== null ? r.prof.toFixed(2) : "-"}</td>
+          <td>${r.events.join(", ") || "-"}</td>
+          <td>${r.flags.join(", ") || "OK"}</td>
+        </tr>
+      `).join("");
+        }
+
+        function loadPreset(type) {
+            const ta = document.getElementById("json-input");
+            const st = document.getElementById("json-status");
+            if (type === "valid" && rawData) { ta.value = JSON.stringify(rawData, null, 2); render(rawData); st.textContent = "Loaded filings.json"; }
+            if (type === "empty") { ta.value = ""; st.textContent = "Empty input."; }
+            if (type === "invalid") { ta.value = "{ broken json"; st.textContent = "Invalid JSON."; }
+            if (type === "long") {
+                const filings = Array.from({ length: 100 }, (_, i) => ({
+                    id: "X" + i, form: "Accounts", filed: "2024-10-01", financial_year: "2024-25", unit: "lakhs", revenue: 100 + i, profit: 10
+                }));
+                const d = { company: "Long Test Ltd", filings };
+                ta.value = JSON.stringify(d, null, 2);
+                render(d);
+                st.textContent = "Rendered 100 filings.";
+            }
+        }
+
+        function runCustom() {
+            const st = document.getElementById("json-status");
+            try {
+                const d = JSON.parse(document.getElementById("json-input").value);
+                if (!Array.isArray(d.filings)) return (st.textContent = "Missing filings array.");
+                render(d);
+                st.textContent = "Rendered custom JSON.";
+            } catch (e) { st.textContent = "Error: " + e.message; }
+        }
+
+        document.getElementById("btn-fix").onclick = () => { fixScale = true; btn - fix.classList.add("active"); btn - raw.classList.remove("active"); if (rawData) render(rawData); };
+        document.getElementById("btn-raw").onclick = () => { fixScale = false; btn - raw.classList.add("active"); btn - fix.classList.remove("active"); if (rawData) render(rawData); };
+
+        fetch("./filings.json").then(r => r.json()).then(d => {
+            document.getElementById("json-input").value = JSON.stringify(d, null, 2);
+            render(d);
+        }).catch(() => {
+            document.getElementById("company-name").textContent = "Could not load filings.json";
+            document.getElementById("health-pill").textContent = "Error";
+        });
+    </script>
+</body>
+
+</html>
